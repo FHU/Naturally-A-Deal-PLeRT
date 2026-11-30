@@ -965,3 +965,108 @@
         }
     }
 }
+@layer layout {
+    .container-catalog { margin-inline: auto; }
+
+    /* Search form is the flex child, not the input */
+    #product-search-form {
+        flex: 1 1 12rem;
+        max-inline-size: 24rem;
+        margin-inline-start: auto;
+    }
+
+    /* Tablet and below: header wraps, nav gets its own scrollable row */
+    @media (max-width: 72rem) {
+        header {
+            flex-wrap: wrap;
+            position: static;
+            padding-block: var(--space-xs);
+        }
+        header nav {
+            order: 3;
+            inline-size: 100%;
+            overflow-x: auto;
+        }
+        .product-filters { top: var(--gap); }
+    }
+
+    /* Filters stack above the products */
+    @media (max-width: 48rem) {
+        .catalog-layout { grid-template-columns: 1fr; }
+        .product-filters { position: static; }
+        .catalog-products { margin: var(--gap) 0 0; }
+    }
+
+    /* phone logo and login on row 1, search on row 2, nav on row 3 */
+    @media (max-width: 36rem) {
+        #product-search-form {
+            order: 2;
+            flex-basis: 100%;
+            max-inline-size: none;
+        }
+    }
+}
+
+@layer components {
+    @media (max-width: 72rem) {
+        .navlist {
+            inline-size: max-content;
+            align-items: center;
+        }
+        .navlist li { white-space: nowrap; }
+    }
+
+    @media (max-width: 36rem) {
+        .logo-box { inline-size: 8.5rem; }
+
+        header .button {
+            padding: 0.5rem 1rem;
+            font-size: var(--text-small);
+        }
+
+        .product-card { padding: var(--space-s); }
+
+        .product-card .add {
+            align-self: stretch;
+            justify-content: center;
+        }
+
+        .filter-dropdown label { padding-block: 0.75rem; }
+        .filter-dropdown input[type="checkbox"] {
+            inline-size: 1.125rem;
+            block-size: 1.125rem;
+        }
+    }
+}
+@layer tokens {
+    @media (max-width: 48rem) {
+        :root {
+        
+            --text-heading-lg:  1.75rem;
+            --text-heading-md:  1.375rem;
+            --text-heading-sm:  1.125rem;
+            --text-heading-xs:  1.125rem;
+            --text-heading-2xs: 1rem;
+            --text-button:      1rem;
+            --gap:              1rem;
+            --gutter:           1rem;
+            --section-pad-y:    1.25rem;
+            --button-pad-y:     0.5rem;
+            --button-pad-x:     1rem;
+            --header-height:    4rem;
+        }
+    }
+}
+
+@layer components {
+    @media (max-width: 36rem) {
+        .product-card .media { height: 8rem; }
+
+        .product-card .info {
+            padding: 0.25rem 0.75rem;
+            font-size: var(--text-small);
+        }
+
+        .product-card .product-info { font-size: var(--text-small); }
+    }
+}
